@@ -105,12 +105,10 @@ Specify a city with spaces:
 
 ### Currency Converter
 
-<!-- Add your currency converter screenshot below -->
 ![alt text](<screenshots/Screenshot From 2026-11-03 01-21-28.png>)
 
 ### Weather Tool
 
-<!-- Add your weather tool screenshot below -->
 ![alt text](<screenshots/Screenshot From 2026-11-03 01-20-14.png>)
 
 ## What I Learned
@@ -127,4 +125,4 @@ Specify a city with spaces:
 
 **Tata Stanley Mbajing**  
 Frontend Developer  
-Email: YOUR_EMAIL_ADDRESS
+Email: [stanleymbajingtata@gmail.com]
