@@ -34,10 +34,24 @@ url="https://open.er-api.com/v6/latest/$from"
 # Fetch exchange rate data
 response=$(fetch "$url") || exit 1
 
+# Separate the HTTP status from the response body
+http_status="${response##*$'\n'}"
+response="${response%$'\n'*}"
+
+# Check the HTTP response
+if [[ ! "$http_status" =~ ^2[0-9][0-9]$ ]]; then
+    die "Exchange rate API returned HTTP $http_status." 1
+fi
+
 # Check whether the API request was successful
 result=$(echo "$response" | jq -r '.result')
+error_type=$(echo "$response" | jq -r '.["error-type"] // empty')
 
 if [ "$result" != "success" ]; then
+    if [ "$error_type" = "unsupported-code" ]; then
+        die "Unknown source currency: $from." 2
+    fi
+
     die "Exchange rate API request was unsuccessful." 1
 fi
 
@@ -55,5 +69,4 @@ fi
 converted=$(awk -v amount="$amount" -v rate="$rate" 'BEGIN { printf "%.2f", amount * rate }')
 
 # Display the conversion
-echo "$amount $from = $converted $to"
-echo "Exchange rate: 1 $from = $rate $to"
+echo "$amount $from = $converted $to (rate $rate)"

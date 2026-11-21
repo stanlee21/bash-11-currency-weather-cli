@@ -12,7 +12,17 @@ city_url="${city// /+}"
 # Build the weather API URL
 url="https://wttr.in/${city_url}?format=j1"
 
+# Fetch weather information
 response=$(fetch "$url") || exit 1
+
+# Separate the HTTP status from the response body
+http_status="${response##*$'\n'}"
+response="${response%$'\n'*}"
+
+# Check the HTTP response
+if [[ ! "$http_status" =~ ^2[0-9][0-9]$ ]]; then
+    die "Weather API returned HTTP $http_status for '$city'. Check the city name or try again." 2
+fi
 
 # Stop if the API request returned no data
 if [ -z "$response" ]; then
@@ -34,8 +44,10 @@ if [ "$(echo "$weather" | jq -r '.temperature // empty')" = "" ]; then
     die "Unable to read weather information." 1
 fi
 
-# Display weather information
-echo "Weather Report: $city"
-echo "Temperature: $(echo "$weather" | jq -r '.temperature')°C"
-echo "Description: $(echo "$weather" | jq -r '.description')"
-echo "Humidity: $(echo "$weather" | jq -r '.humidity')%"
+# Extract weather details
+temperature=$(echo "$weather" | jq -r '.temperature')
+description=$(echo "$weather" | jq -r '.description')
+humidity=$(echo "$weather" | jq -r '.humidity')
+
+# Display weather information on one line
+echo "$city: ${temperature}°C, $description, humidity ${humidity}%"

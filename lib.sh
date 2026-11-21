@@ -6,7 +6,13 @@ die() {
     exit "${2:-1}"
 }
 
-# Make an HTTP request using curl
+# Make an HTTP request and return the response with its HTTP status
 fetch() {
-    curl -fsS --max-time 10 "$1" || die "Unable to connect to the API. Check your internet connection." 1
+    local response
+
+    if ! response=$(curl -sS --max-time 10 -w '\n%{http_code}' "$1"); then
+        die "Unable to connect to the API. Check your internet connection." 1
+    fi
+
+    printf '%s\n' "$response"
 }

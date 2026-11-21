@@ -2,7 +2,9 @@
 
 ## Problem Statement
 
-Freelancers and other individuals in Cameroon who receive payments in foreign currencies such as US Dollars (USD) and Euros (EUR) often need a quick way to convert their earnings into local currency (XAF). Additionally, planning daily activities can be challenging without access to current weather information, especially during rainy seasons.
+Freelancers and other individuals in Cameroon who receive payments in foreign currencies such as US Dollars (USD) and Euros (EUR) often need a quick way to convert their earnings into Central African CFA francs (XAF).
+
+Additionally, planning daily activities can be challenging without access to current weather information, especially during rainy seasons.
 
 Checking exchange rates and weather conditions manually can be inconvenient and time-consuming.
 
@@ -10,20 +12,38 @@ Checking exchange rates and weather conditions manually can be inconvenient and 
 
 The goal of this project is to develop two Bash command-line tools that retrieve real-time information from external APIs.
 
-- **Currency Converter (`fx.sh`):** Convert between different currencies using live exchange rates.
-- **Weather Tool (`meteo.sh`):** Retrieve current weather conditions, including temperature, description, and humidity, for any specified city.
+- **Currency Converter (`fx.sh`):** Converts between different currencies using live exchange rates.
+- **Weather Tool (`meteo.sh`):** Retrieves current weather conditions, including temperature, description, and humidity, for a specified city.
 
-The project also aims to demonstrate how Bash scripts can communicate with external APIs, process JSON responses, validate user input, and handle network errors.
+The project also demonstrates how Bash scripts communicate with external APIs, process JSON responses, validate user input, and handle network and API errors.
 
 ## Tech Stack
 
 - **Bash:** Scripting language.
-- **cURL:** Making HTTP requests to external APIs.
-- **jq:** Extracting and processing JSON data.
-- **awk:** Performing currency calculations.
-- **ExchangeRate API:** Providing live currency exchange rates.
-- **wttr.in:** Providing current weather information.
+- **cURL:** Makes HTTP requests to external APIs.
+- **jq:** Extracts and processes JSON data.
+- **awk:** Performs currency calculations.
+- **ExchangeRate API:** Provides live currency exchange rates.
+- **wttr.in:** Provides current weather information.
 - **Git and GitHub:** Version control and project hosting.
+
+## Project Structure
+
+```text
+bash-11-currency-weather-cli/
+├── fx.sh
+├── meteo.sh
+├── lib.sh
+├── README.md
+└── screenshots/
+```
+
+### Shared Library (`lib.sh`)
+
+The project uses a shared library to avoid repeating common functionality.
+
+- `die()`: Displays error messages and exits with the appropriate status code.
+- `fetch()`: Makes HTTP requests using cURL and returns the response body alongside its HTTP status code.
 
 ## Features
 
@@ -34,6 +54,7 @@ The project also aims to demonstrate how Bash scripts can communicate with exter
 - Validates amounts and currency codes.
 - Displays converted amounts to two decimal places.
 - Handles unsupported currencies and API errors.
+- Uses appropriate exit codes for invalid input and request failures.
 
 ### Weather Tool (`meteo.sh`)
 
@@ -41,7 +62,7 @@ The project also aims to demonstrate how Bash scripts can communicate with exter
 - Uses Yaounde as the default city.
 - Supports city names containing spaces.
 - Displays temperature, weather description, and humidity.
-- Handles network errors.
+- Handles network and HTTP errors.
 
 ## Installation and Setup
 
@@ -73,6 +94,8 @@ The project also aims to demonstrate how Bash scripts can communicate with exter
 
 ### Currency Conversion
 
+Convert 100 US Dollars to Central African CFA francs:
+
 ```bash
 ./fx.sh 100 USD XAF
 ```
@@ -84,6 +107,8 @@ General format:
 ```
 
 ### Weather Information
+
+Get the weather for the default city (Yaounde):
 
 ```bash
 ./meteo.sh
@@ -101,15 +126,13 @@ Specify a city with spaces:
 ./meteo.sh "Douala Bonaberi"
 ```
 
-## Screenshots
-
 ### Currency Converter
 
-![alt text](<screenshots/Screenshot From 2026-11-03 01-21-28.png>)
+![Currency Converter](screenshots/Screenshot%20From%202026-11-03%2001-21-28.png)
 
 ### Weather Tool
 
-![alt text](<screenshots/Screenshot From 2026-11-03 01-20-14.png>)
+![Weather Tool](screenshots/Screenshot%20From%202026-11-03%2001-20-14.png)
 
 ## What I Learned
 
@@ -123,6 +146,8 @@ Specify a city with spaces:
 
 ## Author
 
-**Tata Stanley Mbajing**  
-Frontend Developer  
-Email: [stanleymbajingtata@gmail.com]
+**Tata Stanley Mbajing*
+
+Frontend Developer
+
+Email: <stanleymbajingtata@gmail.com>
