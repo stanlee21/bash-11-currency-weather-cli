@@ -2,20 +2,20 @@
 
 ## Problem Statement
 
-Freelancers and other individuals in Cameroon who receive payments in foreign currencies such as US Dollars (USD) and Euros (EUR) often need a quick way to convert their earnings into Central African CFA francs (XAF).
+Freelancers and other individuals in Cameroon who receive payments in foreign currencies, such as US Dollars (USD) and Euros (EUR), often need a quick way to convert their earnings into Central African CFA francs (XAF).
 
-Additionally, planning daily activities can be challenging without access to current weather information, especially during rainy seasons.
+Additionally, access to current weather information helps people plan their daily activities, especially during rainy seasons.
 
 Checking exchange rates and weather conditions manually can be inconvenient and time-consuming.
 
 ## Project Goals
 
-The goal of this project is to develop two Bash command-line tools that retrieve real-time information from external APIs.
+This project provides two Bash command-line tools that retrieve real-time information from external APIs:
 
 - **Currency Converter (`fx.sh`):** Converts between different currencies using live exchange rates.
 - **Weather Tool (`meteo.sh`):** Retrieves current weather conditions, including temperature, description, and humidity, for a specified city.
 
-The project also demonstrates how Bash scripts communicate with external APIs, process JSON responses, validate user input, and handle network and API errors.
+The project also demonstrates API integration, JSON processing, input validation, and error handling in Bash.
 
 ## Tech Stack
 
@@ -69,7 +69,7 @@ The project uses a shared library to avoid repeating common functionality.
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/stanlee21/bash-11-currency-weather-cli.git
    ```
 
 2. Navigate into the project directory:
@@ -126,6 +126,8 @@ Specify a city with spaces:
 ./meteo.sh "Douala Bonaberi"
 ```
 
+## Screenshots
+
 ### Currency Converter
 
 ![Currency Converter](screenshots/Screenshot%20From%202026-11-03%2001-21-28.png)
@@ -146,7 +148,7 @@ Specify a city with spaces:
 
 ## Author
 
-**Tata Stanley Mbajing*
+**Tata Stanley Mbajing**
 
 Frontend Developer
 
